@@ -58,7 +58,7 @@ export default function Stack() {
       </div>
       <div className="stack__cols grid12">
         {groups.map((g, gi) => (
-          <div className="stack__group" key={g.name} data-reveal style={{ '--d': gi } as CSSProperties}>
+          <div className="stack__group genie" key={g.name} data-reveal style={{ '--d': gi } as CSSProperties}>
             <h3>{g.name}</h3>
             <ul className="stack__list">
               {g.items.map(([name, where]) => (

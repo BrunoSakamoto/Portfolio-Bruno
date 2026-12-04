@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import ThemeToggle from './ThemeToggle'
+import Liquido from './Liquido'
 import { projects } from '../data/projects'
 
 const LINHAS = ['Bruno', 'Sakamoto']
@@ -76,6 +77,7 @@ export default function Hero() {
 
   return (
     <header className="hero" id="inicio" ref={raiz}>
+      <Liquido alvo={raiz} />
       <nav className="topbar grid12 hero-fade" aria-label="Principal">
         <a href="#inicio" className="topbar__name">Bruno A. Sakamoto</a>
         <div className="topbar__links">

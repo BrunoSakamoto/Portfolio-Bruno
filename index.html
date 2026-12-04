@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#f3f6f9" />
   <link rel="icon" href="/B.png" />
   <script>
-    // Antes do primeiro desenho: marca que há JavaScript e aplica o tema salvo (ou o do sistema),
+    // Antes do primeiro desenho: marca que há JavaScript e aplica o tema e o estilo salvos (ou o do sistema),
     // para a página nunca piscar no tema errado.
     (function () {
       var d = document.documentElement
@@ -18,6 +18,9 @@
       try { salvo = localStorage.getItem('tema') } catch (e) {}
       var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches
       d.dataset.theme = escuro ? 'dark' : 'light'
+      var estilo = null
+      try { estilo = localStorage.getItem('estilo') } catch (e) {}
+      d.dataset.estilo = /^(suico|terminal|brutal|profundidade)$/.test(estilo) ? estilo : 'suico'
     })()
   </script>
 </head>
