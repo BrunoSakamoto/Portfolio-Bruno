@@ -162,7 +162,6 @@ export default function Liquido({ alvo }: { alvo: React.RefObject<HTMLElement | 
     ro.observe(hero)
     hero.addEventListener('pointermove', mover)
     hero.addEventListener('pointerleave', sair)
-    window.addEventListener('estilo', repintar)
     const tema = new MutationObserver(repintar)
     tema.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     return () => {
@@ -171,7 +170,6 @@ export default function Liquido({ alvo }: { alvo: React.RefObject<HTMLElement | 
       tema.disconnect()
       hero.removeEventListener('pointermove', mover)
       hero.removeEventListener('pointerleave', sair)
-      window.removeEventListener('estilo', repintar)
     }
   }, [alvo])
 
